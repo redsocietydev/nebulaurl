@@ -27,8 +27,11 @@ LILA = '\033[35m'
 CELESTE = '\033[36m'
 RESET = '\033[0m'
 
-VERSION = '1.2.0'
+VERSION = '1.2.1'
 TIMEOUT = 10
+
+# True = enmascara sobre la URL real / False = usa acortadores (con respaldo directo)
+MODO_DIRECTO = False
 
 PATRON_OBJETIVO = re.compile(r'^https?://[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}(:\d{1,5})?(/.*)?$')
 PATRON_DOMINIO = re.compile(r'^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$')
@@ -114,17 +117,6 @@ def acortar_spoo(url):
 def main():
     mostrar_banner()
 
-    # Seleccion de modo de enmascarado
-    while True:
-        print(f"{YELLOW}[?] Modo de enmascarado:{RESET}")
-        print(f"    {GREEN}1{RESET}) Directo (recomendado: acepta ngrok, Cloudflare y cualquier sitio)")
-        print(f"    {GREEN}2{RESET}) Con acortadores (el enlace muestra el dominio del acortador)")
-        opcion = input(f"    {CYAN}➤ Opcion [1]: {RESET}").strip() or "1"
-        if opcion in ("1", "2"):
-            modo = int(opcion)
-            break
-        print(f"{RED}[!] Opcion invalida.{RESET}\n")
-
     # Bloque de captura y validacion de datos (3 Preguntas Completas)
     while True:
         try:
@@ -150,7 +142,7 @@ def main():
         except ValueError as err:
             print(f"{RED}[!] {err}{RESET}")
 
-    if modo == 1:
+    if MODO_DIRECTO:
         print(f"\n{YELLOW}[*] Enmascarando sobre la URL real (sin intermediarios)...{RESET}\n")
     else:
         print(f"\n{YELLOW}[*] Conectando con los proveedores de acortamiento de NebulaURL...{RESET}\n")
@@ -171,7 +163,7 @@ def main():
     enlaces_generados = 0
     contexto_visual = f"{dominio_falso}-{texto_is}"
 
-    if modo == 1:
+    if MODO_DIRECTO:
         resultado_final = enmascarar_cadena(dominio_falso, texto_is, enlace_real)
         print(f" {contexto_visual:<28} │ {GREEN}{resultado_final}{RESET}")
         enlaces_generados += 1
