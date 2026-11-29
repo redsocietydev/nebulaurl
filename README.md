@@ -38,7 +38,7 @@ chmod +x nebulaurl.py
 ./nebulaurl.py
 ```
 
-## ACTUALIZACIÓN SI YA TIENES EL REPOSITORIO
+## ACTUALIZACIÓN SI YA TIENES EL REPOSITORIO CLONADO
 cd ~/nebulaurl && git pull
 ```
 
