@@ -5,6 +5,9 @@
 * Kali Linux
 * Ubuntu
 * Parrot OS
+* Termux
+* Debian
+* Arch Linux
 
 ## Instalación
 
@@ -33,6 +36,10 @@ chmod +x nebulaurl.py
 ```bash
 # 5. Ejecuta el script
 ./nebulaurl.py
+```
+
+## ACTUALIZACIÓN SI YA TIENES EL REPOSITORIO
+cd ~/nebulaurl && git pull
 ```
 
 ## 🤝 Colaboraciones y Soporte
